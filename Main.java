@@ -17,7 +17,7 @@ public class Main {
             case 4:
                 return new Magazine();
             default:
-                System.out.println("Please enter an existing Item!!");
+                System.out.println("Please enter an existing Item Type!!");
                 return null;
         }
     }
@@ -45,8 +45,8 @@ public class Main {
             int operation = input.nextInt();
             switch(operation){
                 case 1:
-                    System.out.println("What is the Item Type: \n"+
-                    "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine");
+                    System.out.print("Item Type: \n"+
+                    "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoise: ");
                     int ItemName = input.nextInt();
                     AddNewItem(ItemName);
                     break;

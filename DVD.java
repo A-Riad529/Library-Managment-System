@@ -9,7 +9,7 @@ public class DVD extends Item {
         this.duration = 1;
     }
 
-    public DVD(int id, String title, int duration) {
+    public DVD(String id, String title, int duration) {
         super(id, title);
         setDuration(duration);
     }

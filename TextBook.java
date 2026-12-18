@@ -9,7 +9,7 @@ public class TextBook extends Book {
         this.subject = "General";
     }
 
-    public TextBook(int id, String title, String author, String publisher, String subject) {
+    public TextBook(String id, String title, String author, String publisher, String subject) {
         super(id, title, author, publisher);
         setSubject(subject);
     }

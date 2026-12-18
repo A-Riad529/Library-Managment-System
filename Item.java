@@ -1,34 +1,38 @@
 public abstract class Item implements Borrowable {
 
-    private int id;
+    private String id;
     private String title;
     private boolean available;
 
     // No-argument constructor
     public Item() {
-        this.id = 0;
+        this.id = "0";
         this.title = "Untitled";
         this.available = true;
     }
 
     // Parameterized constructor (new items are available by default)
-    public Item(int id, String title) {
+    public Item(String id, String title) {
         setId(id);
         setTitle(title);
         this.available = true;
     }
 
     // ---------- Getters & Setters (with validation) ----------
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
-        if (id <= 0) {
+    public void setId(String id) {
+        try {
+        if (Integer.parseInt(id) <= 0) {
             throw new IllegalArgumentException("Item ID must be a positive number.");
         }
-        this.id = id;
+    } catch (NumberFormatException e) {
+        throw new IllegalArgumentException("Item ID must be a valid positive number.");
     }
+    this.id = id;
+}
 
     public String getTitle() {
         return title;
@@ -90,6 +94,6 @@ public abstract class Item implements Borrowable {
 
     @Override
     public int hashCode() {
-        return Integer.hashCode(id);
+        return id.hashCode();
     }
 }

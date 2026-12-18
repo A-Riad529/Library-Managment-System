@@ -9,7 +9,7 @@ public class Magazine extends Item {
         this.issueNumber = 1;
     }
 
-    public Magazine(int id, String title, int issueNumber) {
+    public Magazine(String id, String title, int issueNumber) {
         super(id, title);
         setIssueNumber(issueNumber);
     }

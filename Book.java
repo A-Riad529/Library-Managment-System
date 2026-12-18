@@ -11,7 +11,7 @@ public class Book extends Item {
         this.publisher = "Unknown";
     }
 
-    public Book(int id, String title, String author, String publisher) {
+    public Book(String id, String title, String author, String publisher) {
         super(id, title);
         setAuthor(author);
         setPublisher(publisher);
