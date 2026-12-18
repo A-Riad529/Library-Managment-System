@@ -1,22 +1,49 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
 public class Main {
+    static Library library = new Library("The Grand Library");
     static Main app = new Main();
     static Scanner input = new Scanner(System.in);
     public static void main(String[] args){
         app.mainScreen();
     }
-    Item AddNewItem(int ItemType){
+    Item AddNewItem(int ItemType, String title, String id){
         switch(ItemType){
             case 1:
-
-                return new Book();
+                try{
+                    System.out.print("Enter the Book's author: ");
+                    String author = input.nextLine();
+                    System.out.print("Enter the Book's publisher: ");
+                    String publisher = input.nextLine();
+                    return new Book(id, title, author, publisher);
+                }
+                catch(IllegalArgumentException d){System.out.println(d.getMessage());return null;}
             case 2:
-                return new DVD();
+                // do {
+                    System.out.print("Enter the DVD's duration: ");
+                    try{
+                        int duration = input.nextInt();
+                        return new DVD(id, title, duration);
+                        }
+                    catch(IllegalArgumentException d){System.out.println(d.getMessage());return null;}
+                // } while (true);
             case 3:
-                return new TextBook();
+                try {
+                    System.out.print("Enter the TextBook's author: ");
+                    String author = input.nextLine();
+                    System.out.print("Enter the TextBook's publisher: ");
+                    String publisher = input.nextLine();
+                    System.out.print("Enter the TextBook's subject: ");
+                    String subject = input.nextLine();
+                    return new TextBook(id, title, author, publisher, subject);
+                } catch (IllegalArgumentException d){System.out.println(d.getMessage());return null;}
             case 4:
-                return new Magazine();
+                try{
+                    System.out.print("Enten The Magazine's isse-number: ");
+                    int issueNumber = input.nextInt();
+                    return new Magazine(id, title, issueNumber);
+                }
+                catch(IllegalArgumentException d){System.out.println(d.getMessage());return null;}
             default:
                 System.out.println("Please enter an existing Item Type!!");
                 return null;
@@ -41,49 +68,55 @@ public class Main {
             "| [10] Exit.                                          |\n"+
             "+-----------------------------------------------------+\n"
         );
-        System.out.print("Choose The Operation Number: ");
-        try{
-            int operation = input.nextInt();
-            switch(operation){
-                case 1:
-                    System.out.print("Item Type: \n"+
-                    "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoice: ");
-                    int ItemType = input.nextInt();
-
-                    AddNewItem(ItemType);
-                    break;
-                case 2:
-
-                    break;
-                case 3:
-
-                    break;
-                case 4:
-
-                    break;
-                case 5:
-
-                    break;
-                case 6:
-
-                    break;
-                case 7:
-
-                    break;
-                case 8:
-
-                    break;
-                case 9:
-
-                    break;
-                case 10:
-                    return;
-                default:
-                    System.out.println("Please Enter Choose Valid Operation");
+        do {
+            System.out.print("Choose The Operation Number: ");
+            try{
+                int operation = input.nextInt();
+                switch(operation){
+                    case 1:
+                        System.out.print("Item Type: \n"+
+                        "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoice: ");
+                        int ItemType = input.nextInt();
+                        input.nextLine();
+                        System.out.print("Enter the Item Title: ");
+                        String title = input.nextLine();
+                        System.out.print("Enter the Item ID: ");
+                        String id = input.nextLine();
+                        library.addItem(AddNewItem(ItemType, title, id.trim()));
+                        break;
+                    case 2:
+                        break;
+                    case 3:
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        library.displayAllItems();
+                        break;
+                    case 6:
+    
+                        break;
+                    case 7:
+    
+                        break;
+                    case 8:
+    
+                        break;
+                    case 9:
+    
+                        break;
+                    case 10:
+                        return;
+                    default:
+                        System.out.println("Please Enter Choose Valid Operation");
+                }
             }
-        }
-        catch(InputMismatchException d){
-            System.out.println("Wrong choice, Input must be integer!!");
-        }
+            catch(IllegalArgumentException d){System.out.println(d.getMessage());}
+            catch(InputMismatchException d){
+                System.out.println("Wrong choice, Input must be integer!!");
+                input.nextLine();
+            }
+            
+        } while (true);
     }
 }
