@@ -198,7 +198,7 @@ public class Library {
         return fee;
     }
 
-    public double returnItem(String itemId, String returnDate, int daysLate) {
+    public double returnItem(String itemId, String returnDate) {
         LocalDate parsedDate = (returnDate == null || returnDate.trim().isEmpty())
                 ? LocalDate.now()
                 : LocalDate.parse(returnDate.trim());

@@ -65,14 +65,20 @@ public class Main {
         catch(IllegalArgumentException d){System.out.println(d.getMessage());return null;}
     }
     void BorrowItem(){
-        try {
-            System.out.print("Enter the member's ID: ");
-            String memberId = input.nextLine();
-            System.out.print("Enter the item's ID: ");
-            String itemId = input.nextLine();
-            library.borrowItem(memberId, itemId);
-        }
-        catch(IllegalArgumentException d){System.out.println(d.getMessage());return;}
+        //عبدالعزيز لم يستخدم throw illegalArgumentException مما ادي الي عدم استعمال ال try-catch
+        System.out.print("Enter the member's ID: ");
+        String memberId = input.nextLine();
+        System.out.print("Enter the item's ID: ");
+        String itemId = input.nextLine();
+        library.borrowItem(memberId, itemId);
+    }
+    void ReturnItem(){
+        //عبدالعزيز لم يستخدم throw illegalArgumentException مما ادي الي عدم استعمال ال try-catch
+        System.out.print("Enter the item's ID: ");
+        String itemId = input.nextLine();
+        System.out.print("Enter the return date in YYYY-MM-DD: ");
+        String returnDate = input.nextLine();
+        library.returnItem(itemId,returnDate);
     }
     void mainScreen(){
         System.out.println(
@@ -116,6 +122,7 @@ public class Main {
                         BorrowItem();
                         break;
                     case 4:
+                        ReturnItem();
                         break;
                     case 5:
                         library.displayAllItems();
