@@ -1,5 +1,6 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.time.LocalDate;
 public class Main {
     static Library library = new Library("The Grand Library");
     static Main app = new Main();
@@ -63,10 +64,20 @@ public class Main {
         }
         catch(IllegalArgumentException d){System.out.println(d.getMessage());return null;}
     }
+    void BorrowItem(){
+        try {
+            System.out.print("Enter the member's ID: ");
+            String memberId = input.nextLine();
+            System.out.print("Enter the item's ID: ");
+            String itemId = input.nextLine();
+            library.borrowItem(memberId, itemId);
+        }
+        catch(IllegalArgumentException d){System.out.println(d.getMessage());return;}
+    }
     void mainScreen(){
         System.out.println(
             "+-----------------------------------------------------+\n"+
-            "|               Library Management System              |\n"+
+            "|               Library Management System             |\n"+
             "+-----------------------------------------------------+\n"+
             "|             Welcome to The Library System           |\n"+
             "+-----------------------------------------------------+\n"+
@@ -102,6 +113,7 @@ public class Main {
                         library.addMember(RegisterANewMember());
                         break;
                     case 3:
+                        BorrowItem();
                         break;
                     case 4:
                         break;
