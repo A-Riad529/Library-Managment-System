@@ -1,6 +1,5 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
-import java.time.LocalDate;
 public class Main {
     static Library library = new Library("The Grand Library");
     static Main app = new Main();
@@ -80,35 +79,60 @@ public class Main {
         String returnDate = input.nextLine();
         library.returnItem(itemId,returnDate);
     }
+    String FindItem(){System.out.print("Enter the item's ID: ");return input.nextLine().trim();}
+    String BorrowingMember(){System.out.print("Enter the member's ID: ");return input.nextLine().trim();}
+    boolean redo(){
+        while(true){
+            System.out.print("Do you want to preform any other Operation(yes/no)?: ");
+            String answer = input.nextLine();
+            if(answer.toLowerCase().trim().equals("yes") || answer.toLowerCase().trim().equals("y")){return true;}
+            else if(answer.toLowerCase().trim().equals("no")|| answer.toLowerCase().trim().equals("n")){
+                System.out.println("Thanks for visting The Grand Library!!");
+                break;
+            }
+            else
+                System.out.println("Please choose a valid answer!!!");
+        }
+        return false;
+
+    }
+    int ItemType(){
+        while(true){
+            System.out.print("Item Type: \n"+
+                             "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoice: ");
+            int item = input.nextInt();input.nextLine();
+            if(item >= 1 && item <= 4){return item;}
+            else
+                System.out.println("Choose a valid Item type!!!");
+        }
+    }
     void mainScreen(){
-        System.out.println(
-            "+-----------------------------------------------------+\n"+
-            "|               Library Management System             |\n"+
-            "+-----------------------------------------------------+\n"+
-            "|             Welcome to The Library System           |\n"+
-            "+-----------------------------------------------------+\n"+
-            "| [1] Add New Item.                                   |\n"+
-            "| [2] Register New Member.                            |\n"+
-            "| [3] Borrow Item.                                    |\n"+
-            "| [4] Return Item.                                    |\n"+
-            "| [5] Display All Items.                              |\n"+
-            "| [6] Display Borrowed Items.                         |\n"+
-            "| [7] Search Item By ID.                              |\n"+
-            "| [8] Display Member Borrowing History.               |\n"+
-            "| [9] Display Total Fees Collected.                   |\n"+
-            "| [10] Exit.                                          |\n"+
-            "+-----------------------------------------------------+\n"
-        );
         do {
+            System.out.println(
+                "+-----------------------------------------------------+\n"+
+                "|               Library Management System             |\n"+
+                "+-----------------------------------------------------+\n"+
+                "|             Welcome to The Grand Library            |\n"+
+                "+-----------------------------------------------------+\n"+
+                "| [1] Add New Item.                                   |\n"+
+                "| [2] Register New Member.                            |\n"+
+                "| [3] Borrow Item.                                    |\n"+
+                "| [4] Return Item.                                    |\n"+
+                "| [5] Display All Items.                              |\n"+
+                "| [6] Display Borrowed Items.                         |\n"+
+                "| [7] Search for an Item By ID.                       |\n"+
+                "| [8] Display Member Borrowing History.               |\n"+
+                "| [9] Display Total Fees Collected.                   |\n"+
+                "| [10] Exit.                                          |\n"+
+                "+-----------------------------------------------------+\n"
+            );
             System.out.print("Choose The Operation Number: ");
             try{
                 int operation = input.nextInt();
+                input.nextLine();
                 switch(operation){
                     case 1:
-                        System.out.print("Item Type: \n"+
-                        "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoice: ");
-                        int ItemType = input.nextInt();
-                        input.nextLine();
+                        int ItemType = ItemType();
                         System.out.print("Enter the Item Title: ");
                         String title = input.nextLine();
                         System.out.print("Enter the Item ID: ");
@@ -128,16 +152,16 @@ public class Main {
                         library.displayAllItems();
                         break;
                     case 6:
-    
+                        library.displayBorrowedItems();
                         break;
                     case 7:
-    
+                        library.findItemById(FindItem());
                         break;
                     case 8:
-    
+                        library.displayMemberBorrowingHistory(BorrowingMember());
                         break;
                     case 9:
-    
+                        library.displayTotalFeesCollected();
                         break;
                     case 10:
                         return;
@@ -150,7 +174,8 @@ public class Main {
                 System.out.println("Wrong choice, Input must be integer!!");
                 input.nextLine();
             }
-            
+            if(redo()){continue;}
+            else{break;}
         } while (true);
     }
 }
