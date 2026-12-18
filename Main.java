@@ -6,9 +6,10 @@ public class Main {
     public static void main(String[] args){
         app.mainScreen();
     }
-    Item AddNewItem(int ItemName){
-        switch(ItemName){
+    Item AddNewItem(int ItemType){
+        switch(ItemType){
             case 1:
+
                 return new Book();
             case 2:
                 return new DVD();
@@ -24,7 +25,7 @@ public class Main {
     void mainScreen(){
         System.out.println(
             "+-----------------------------------------------------+\n"+
-            "|               Library Managment System              |\n"+
+            "|               Library Management System              |\n"+
             "+-----------------------------------------------------+\n"+
             "|             Welcome to The Library System           |\n"+
             "+-----------------------------------------------------+\n"+
@@ -46,9 +47,10 @@ public class Main {
             switch(operation){
                 case 1:
                     System.out.print("Item Type: \n"+
-                    "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoise: ");
-                    int ItemName = input.nextInt();
-                    AddNewItem(ItemName);
+                    "[1]Book\n[2]DVD\n[3]TextBook\n[4]Magazine\nChoice: ");
+                    int ItemType = input.nextInt();
+
+                    AddNewItem(ItemType);
                     break;
                 case 2:
 
