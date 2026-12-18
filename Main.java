@@ -148,15 +148,19 @@ public class Main {
                         System.out.print("Enter the Item ID: ");
                         String id = input.nextLine();
                         library.addItem(AddNewItem(ItemType, title, id.trim()));
+                        System.out.println("Item was Added Successfully.");
                         break;
                     case 2:
                         library.addMember(RegisterANewMember());
+                        System.out.println("Member was Registered Successfully.");
                         break;
                     case 3:
                         BorrowItem();
+                        System.out.println("Borrowing Completed.");
                         break;
                     case 4:
                         ReturnItem();
+                        System.out.println("Item was Returned Successfully.");
                         break;
                     case 5:
                         library.displayAllItems();
