@@ -7,6 +7,15 @@ public class Main {
     public static void main(String[] args){
         app.mainScreen();
     }
+    //a method to clean the terminal screen with every \n
+    void clearScreen() {
+    try {
+        new ProcessBuilder("clear").inheritIO().start().waitFor();
+    } catch (Exception e) {
+        System.out.print("\033[H\033[2J\033[3J");
+        System.out.flush();
+    }
+}
     Item AddNewItem(int ItemType, String title, String id){
         switch(ItemType){
             case 1:
@@ -108,6 +117,7 @@ public class Main {
     }
     void mainScreen(){
         do {
+            clearScreen();
             System.out.println(
                 "+-----------------------------------------------------+\n"+
                 "|               Library Management System             |\n"+
