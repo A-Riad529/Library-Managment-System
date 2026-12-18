@@ -49,6 +49,20 @@ public class Main {
                 return null;
         }
     }
+    Member RegisterANewMember(){
+        try {
+            System.out.print("Enter the member's name: ");
+            String name = input.nextLine();
+            System.out.print("Enter the member's ID: ");
+            String memberId = input.nextLine();
+            System.out.print("Enter the member's phone: ");
+            String phone = input.nextLine();
+            System.out.print("Enter the member's email: ");
+            String email = input.nextLine();
+            return new Member(memberId, name,phone, email);
+        }
+        catch(IllegalArgumentException d){System.out.println(d.getMessage());return null;}
+    }
     void mainScreen(){
         System.out.println(
             "+-----------------------------------------------------+\n"+
@@ -85,6 +99,7 @@ public class Main {
                         library.addItem(AddNewItem(ItemType, title, id.trim()));
                         break;
                     case 2:
+                        library.addMember(RegisterANewMember());
                         break;
                     case 3:
                         break;
